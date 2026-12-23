@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raporty a kurs</title>
+<meta name="claude:search" content="Interaktywny test, czy da się zarobić na reakcji akcji amerykańskich spółek na raporty kwartalne. Zgadywanka z prawdziwymi wykresami minutowymi, symulator strategii z kosztami, tabela 93 spółek, kalendarz raportów i odpowiedź, czy ktoś zna wyniki wcześniej. Jasny, lodowy wygląd z różowym akcentem. Earnings event study, backtest.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--mut:light-dark(#3d5b68,#9dbcc8);--lin:light-dark(#b4d3de,#1c4354);--pan:light-dark(#f3fafc,#0b2e3d);--hot:light-dark(#d6145f,#f0437f);--blu:light-dark(#0070a8,#2f9dc4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,52px)}h2{font-size:clamp(26px,3vw,38px);max-width:24ch}h3{font-size:20px;line-height:1.25}
+p{margin:.7em 0;max-width:68ch}a{color:inherit}small,.mut{color:var(--mut)}small{font-size:14px}
+section,header{padding:clamp(30px,4.5vw,68px) max(5vw,16px)}
+section>*,header>*{max-width:1240px;margin-inline:auto}
+section:nth-of-type(even){background:var(--pan)}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;color:var(--bg);text-decoration:none;padding:12px 10px;font-size:15px}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center}
+header{padding-top:clamp(24px,3vw,44px)}
+figure{margin:0}section>.fig{margin:0 auto}.fig{position:relative}.fig svg{display:block;width:100%}
+figcaption{font-weight:600;margin-bottom:6px}figcaption small{display:block;font-weight:400}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(22px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px}
+.big{font-size:clamp(30px,3.6vw,46px);display:block}.kpi span:last-child{font-size:15px;color:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);margin:24px auto 0}
+dl div{border-top:1px solid var(--lin);padding:16px 0}dt{font-weight:600}dd{margin:4px 0 0}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px auto}
+label{display:block;font-size:14px;font-weight:600}
+select,input[type=range]{display:block;width:100%;margin-top:5px;min-height:44px;font:16px Inter,sans-serif;color:var(--ink)}
+select{background:var(--bg);border:1px solid var(--mut);border-radius:6px;padding:0 10px}section:nth-of-type(odd) select{background:var(--pan)}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.on,button.akc{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px auto}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:16px auto}
+.res>div{border-top:4px solid var(--ink);padding-top:10px}.res>div+div{border-color:var(--hot)}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.2em;gap:12px;align-items:center;padding:7px 0;font-size:15px}
+.bar i{display:block;height:16px;background:var(--blu);border-radius:0 4px 4px 0}.bar i.h{background:var(--hot)}.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.tor{position:relative;height:16px;background:color-mix(in srgb,var(--lin) 55%,transparent);border-radius:4px}.tor i{position:absolute;top:0}.tor u{position:absolute;top:-4px;width:3px;height:24px;background:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--lin);vertical-align:top}th:first-child,td:first-child,.l{text-align:left}
+th{font-size:14px;vertical-align:bottom}th button{all:unset;cursor:pointer;font-weight:600}th button:hover{text-decoration:underline}th button:focus-visible{outline:3px solid var(--hot)}
+.scroll{overflow-x:auto}.neg{color:var(--hot)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:7px 10px;border-radius:6px;opacity:0;white-space:nowrap;z-index:3}
+.kal{columns:3 280px;column-gap:40px;margin-top:22px}.kal div{break-inside:avoid;padding:10px 0;border-top:1px solid var(--lin)}.kal b{display:block}.kal span{display:inline-block;margin-right:14px;font-size:15px}.kal .w{font-weight:600}
+details{border-top:1px solid var(--lin);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+text{font:14px Inter,sans-serif;fill:var(--mut)}text.m{fill:var(--ink);font-weight:600}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.hero>div{order:-1}dl{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.res{grid-template-columns:minmax(0,1fr);gap:18px}.bar{grid-template-columns:minmax(0,7.6em) minmax(0,1fr) 4.4em}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--lin)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right!important}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td:first-child{font-weight:600}}
+</style></head><body>
+<nav aria-label="Sekcje"><a href="#odpowiedzi">Odpowiedzi</a><a href="#gra">Zgadnij kierunek</a><a href="#symulator">Symulator</a><a href="#minuty">Ile to trwa</a><a href="#wyniki">Dobre wyniki</a><a href="#spolki">Spółki</a><a href="#wczesniej">Kto wie wcześniej</a><a href="#kalendarz">Kalendarz</a><a href="#metoda">Metoda</a></nav>
+<header>
+<div class="hero">
+<figure class="fig"><figcaption>Zysk narastająco przy 1000 zł na każdy raport, po kosztach<small>Reguła: 10 minut po raporcie jedź za ruchem, jeśli przekroczył 3%. Wyjście na zamknięciu sesji.</small></figcaption><svg id="s-hero" role="img" aria-label="Zysk rośnie do końca 2024 roku, a na nowych raportach od grudnia 2024 spada"></svg><div class="tip"></div></figure>
+<div><h1>Raport rusza kursem w minutę. Zarobić na reszcie ruchu się nie udało.</h1>
+<p>Sprawdziłem 2622 raporty 93 amerykańskich spółek od stycznia 2019 do marca 2026, minuta po minucie. Najlepsza z 479 reguł zarabiała na latach, na których ją wybrałem. Zamroziłem ją i puściłem na 217 raportach, których nie widziała. Zysk zniknął.</p></div>
+</div>
+<div class="kpi">
+<div><span class="big">3,9%</span><span>typowy ruch od raportu do zamknięcia sesji, w górę albo w dół</span></div>
+<div><span class="big">37%</span><span>ruchu do otwarcia jest w cenie po pierwszej minucie (raporty po sesji)</span></div>
+<div><span class="big">−0,29%</span><span>średnio na transakcję na nowych raportach, po kosztach</span></div>
+<div><span class="big">50%</span><span>tak często ruch z 5 minut przed raportem zgadzał się z reakcją po nim</span></div>
+</div>
+</header>
+
+<section id="odpowiedzi"><h2>Twoje pytania, krótko</h2><dl>
+<div><dt>Czy wyniki ruszają kursem o 3%?</dt><dd>Tak, i zwykle mocniej. Bigtechy 4,6%, banki 2,4%, mniejsze i nerwowe spółki 8,7%. Ponad 3% ruszyło się 60% raportów.</dd></div>
+<div><dt>Czy to trwa godzinę?</dt><dd>Ruch tak, okazja nie. Po 2 minutach w cenie jest już 46% ruchu do otwarcia, po godzinie 77%. Dalej kurs też się rusza, tylko nie wiadomo w którą stronę.</dd></div>
+<div><dt>Czy można na tym zarobić?</dt><dd>Nie znalazłem sposobu, który przetrwał test na nowych danych. Kto wchodził po 2 minutach i wychodził po godzinie, miał +0,04% przed kosztami i −0,41% po.</dd></div>
+<div><dt>Na jakich firmach najlepiej?</dt><dd>Dziesiątka najlepszych z lat 2019–2022 straciła później średnio 0,7% na raporcie. Zwycięzcy z przeszłości nie byli lepsi, mieli szczęście.</dd></div>
+<div><dt>W górę czy w dół?</dt><dd>W górę po 47% raportów, średnio −0,5%. Nawet gdy spółka pobiła prognozę zysku, kurs spadał w 49% przypadków.</dd></div>
+<div><dt>Czy wszyscy widzą raport naraz?</dt><dd>Prawnie tak, wymusza to <a href="https://www.sec.gov/rules/regulations/33-7881.htm">Regulation FD</a>. W praktyce algorytm czyta go w milisekundach, a Ty w minutę.</dd></div>
+<div><dt>Czy ktoś wrzuca miliardy 5 minut przed?</dt><dd>Obrót rośnie 1,7 raza, ale rekord to 3,3 mld $, nie dziesiątki miliardów. I nie zdradza kierunku: trafność 50%.</dd></div>
+<div><dt>Czy widać, kto co kupuje?</dt><dd>Nie. Na żywo widać cenę, liczbę akcji i giełdę, bez nazwiska. Nazwiska poznasz z dokumentów, po 2 do 45 dniach.</dd></div>
+</dl></section>
+
+<section id="gra"><h2>Zgadnij, co było dalej</h2>
+<p>Widzisz prawdziwy raport i pierwsze 10 minut reakcji. Zgadnij, czy na zamknięciu sesji kurs będzie wyżej, czy niżej niż teraz. Zagraj 20 razy i porównaj się z monetą.</p>
+<div class="row"><button id="t-gra" class="on">Zgaduj</button><button id="t-prz">Przeglądaj raporty</button><span id="wynik" class="mut" aria-live="polite"></span></div>
+<div id="prz" hidden><div class="ctl"><label>Spółka<select id="g-sp"></select></label><label>Raport<select id="g-ra"></select></label></div><div class="row" id="hity"></div></div>
+<figure class="fig"><figcaption id="g-tyt"></figcaption><svg id="s-gra" role="img" aria-label="Kurs minuta po minucie wokół raportu"></svg><div class="tip"></div></figure>
+<div class="row" id="g-btn"><button id="b-gora" class="akc">Będzie wyżej</button><button id="b-dol" class="akc">Będzie niżej</button><button id="b-dalej">Następny raport</button></div>
+<p id="g-txt" aria-live="polite"></p></section>
+
+<section id="symulator"><h2>Zbuduj własną strategię</h2>
+<p>Każde ustawienie liczy się na wszystkich raportach. Pierwszy wynik to lata, na których łatwo coś znaleźć, drugi to raporty od grudnia 2024. Strategia ma sens dopiero wtedy, gdy działa w obu.</p>
+<div class="ctl">
+<label>Kupuję<select id="x-kier"><option value="ruch">za ruchem kursu</option><option value="anty">przeciw ruchowi</option><option value="eps">dobry wynik, shortuję zły</option></select></label>
+<label>Wchodzę<select id="x-k"><option value="0">1 minutę po raporcie</option><option value="1">2 minuty po</option><option value="2">5 minut po</option><option value="3" selected>10 minut po</option><option value="4">15 minut po</option><option value="5">30 minut po</option><option value="6">godzinę po</option><option value="o">rano o 9:31 w Nowym Jorku</option></select></label>
+<label>Wychodzę<select id="x-w"><option value="60">godzinę po raporcie</option><option value="o1">na otwarciu sesji</option><option value="c1" selected>na zamknięciu sesji</option><option value="c5">po 5 sesjach</option><option value="c20">po 20 sesjach</option></select></label>
+<label>Najmniejszy ruch<select id="x-p"><option value="0">dowolny</option><option value="100">1%</option><option value="200">2%</option><option value="300" selected>3%</option><option value="500">5%</option><option value="800">8%</option></select></label>
+<label>Spółki<select id="x-g"></select></label>
+<label>Koszty<select id="x-c"><option value="1" selected>realne</option><option value="0">zero (bajka)</option><option value="2">podwójne</option></select></label>
+</div>
+<div class="res" id="x-res" aria-live="polite"></div>
+<figure class="fig"><figcaption>Zysk narastająco, 1000 zł na raport</figcaption><svg id="s-sym" role="img" aria-label="Zysk narastająco wybranej strategii"></svg><div class="tip"></div></figure>
+<p id="x-txt" aria-live="polite"></p></section>
+
+<section id="minuty"><h2>Ruch trwa godzinami, okazja nie trwa wcale</h2>
+<p>Paski mówią, ile z ruchu do otwarcia jest już w cenie. Tabela mówi, ile dostaje ktoś, kto w tej minucie wskakuje za ruchem i wychodzi godzinę po raporcie. Gdyby resztę ruchu dało się przewidzieć, tabela byłaby na plusie.</p>
+<div class="two"><div><h3>Ruch już w cenie</h3><small>raporty po sesji, do otwarcia następnego dnia</small><div id="m-l"></div></div>
+<div><h3>Średni zysk z reszty ruchu</h3><small>wszystkie raporty, wyjście godzinę po raporcie</small><div class="scroll"><table id="m-t"><thead><tr><th>Wejście po</th><th>Przed kosztami</th><th>Koszty</th><th>Na czysto</th></tr></thead><tbody></tbody></table></div>
+<p><small>Koszt bierze się głównie ze spreadu, czyli różnicy między ceną kupna i sprzedaży. W chwili raportu skacze on z 0,05% do 0,60% i po 10–20 minutach spada do 0,30% (<a href="https://arxiv.org/abs/2601.08962">Christensen, Timmermann, Veliyev</a>).</small></p></div></div></section>
+
+<section id="wyniki"><h2>Dobry wynik to nie to samo co wzrost kursu</h2>
+<p>Liczy się zaskoczenie, nie sam wynik. Analitycy i tak zaniżają prognozy: spółki pobiły je w 81% raportów. Za pudło rynek karze mocniej, niż nagradza za trafienie.</p>
+<div class="two"><div><h3>Średnia reakcja do zamknięcia sesji</h3><small>raporty w pięciu równych grupach, od największego rozczarowania zyskiem do największej niespodzianki</small><div id="w-q"></div></div>
+<div><h3>Ile reakcji tłumaczy liczba z raportu</h3><small>pełny pasek to 100% różnic między reakcjami</small><div id="w-f"></div><p><small>Nie miałem darmowych prognoz przychodów ani zapowiedzi zarządu na kolejny kwartał, więc część wyjaśnienia siedzi poza tą listą.</small></p></div></div></section>
+
+<section id="spolki"><h2>Zwycięzcy z przeszłości nie zostali zwycięzcami</h2>
+<div class="two"><figure class="fig"><figcaption>10 najlepszych spółek z lat 2019–2022 i ich dalszy los<small>średni zysk na raport po kosztach, jazda za ruchem od 2. minuty do zamknięcia</small></figcaption><svg id="s-top" role="img" aria-label="Średni zysk dziesięciu najlepszych spółek przed i po sierpniu 2022"></svg><div class="tip"></div></figure>
+<div><p>Wybrałem dziesięć spółek, na których strategia zarabiała najlepiej do sierpnia 2022. Średnio dawały wtedy +3,3% na raport. Później, na tych samych spółkach: −0,7%.</p><p>Gdy sprawdzasz 93 spółki, kilka musi wyglądać świetnie z czystego przypadku. Tak samo wśród 93 osób rzucających monetą ktoś wyrzuci sześć orłów z rzędu.</p><p>Najwięcej ruchu jest na mniejszych, nerwowych spółkach, najmniej na bankach i handlu. Duży ruch oznacza jednak większe ryzyko, a nie większy zysk.</p></div></div>
+<div class="ctl"><label>Grupa<select id="c-g"></select></label></div>
+<div class="scroll"><table class="stack" id="c-t"><thead><tr></tr></thead><tbody></tbody></table></div>
+<p><small>Godziny publikacji w czasie polskim, z ostatnich 8 raportów. „Za ruchem” to średni zysk na raport po kosztach.</small></p></section>
+
+<section id="wczesniej"><h2>Czy ktoś wie wcześniej? Czasem tak, i to się kończy więzieniem</h2>
+<div class="kpi"><div><span class="big">1,7×</span><span>większy obrót w ostatnich 5 minutach niż o tej samej porze zwykłego dnia</span></div><div><span class="big">3,3 mld $</span><span>rekord z tych 5 minut: Amazon, 30 IV 2024, razem z aukcją zamknięcia</span></div><div><span class="big">25 z 49</span><span>tyle razy duży ruch przed raportem (ponad 2%) wskazał dobry kierunek</span></div><div><span class="big">0</span><span>raportów, przed którymi w godzinę przeszło 10 mld $</span></div></div>
+<div class="two"><figure class="fig"><figcaption>Tak wygląda prawdziwy przeciek: Intel, 21 stycznia 2021<small>kurs w dolarach, pod spodem obrót w mln $ na minutę, czas nowojorski</small></figcaption><svg id="s-intc" role="img" aria-label="O 15:46 obrót Intela skacze i kurs rośnie o 3 procent w trzy minuty, przed zamknięciem sesji"></svg><div class="tip"></div></figure>
+<div><p>Ktoś zdobył infografikę z wynikami przed czasem i zaczął ją rozsyłać, więc Intel <a href="https://www.theregister.com/2021/01/22/intel_q4_2020_earnings/">opublikował raport wcześniej</a>. O 15:46 obrót skoczył czterokrotnie, a kurs zrobił +3% w trzy minuty.</p><p>Następnego dnia zamknął się na 56,65 $, czyli 8% niżej niż przed przeciekiem. Nawet kto znał wyniki i trzymał akcje dzień dłużej, stracił.</p><p>Podobnie Robert Westbrook: według oskarżenia czytał maile szefów spółek, zarobił 3,75 mln $, a i tak <a href="https://fortune.com/2024/09/28/uk-man-genealogy-hack-exec-email-stock-market/">stracił na 4 z 14 transakcji</a>. Grozi mu do 65 lat. Władisław Kluszyn za handel na wykradzionych raportach (93 mln $) <a href="https://www.justice.gov/usao-ma/pr/russian-businessman-sentenced-nine-years-prison-93-million-hack-trade-conspiracy">dostał 9 lat</a>.</p></div></div>
+<div class="two"><div><h3>Co i kiedy widać</h3><div class="scroll"><table><thead><tr><th>Kto</th><th class="l">Co widzisz</th><th>Kiedy</th></tr></thead><tbody>
+<tr><td>Każda transakcja</td><td class="l">cena, liczba akcji, giełda</td><td>od razu, bez nazwiska</td></tr><tr><td>Prezesi i dyrektorzy</td><td class="l">własne transakcje, Form 4</td><td>2 dni robocze</td></tr><tr><td>Kongres USA</td><td class="l">transakcje ponad 1000 $</td><td>do 45 dni</td></tr><tr><td>Duże fundusze</td><td class="l">tylko pozycje na wzrost, 13F</td><td>45 dni po kwartale</td></tr></tbody></table></div><p><small>Około połowy obrotu akcjami w USA przechodzi poza giełdami (<a href="https://www.cboe.com/us/equities/market_statistics/market/2025-07-01">Cboe, VII 2025: 52%</a>).</small></p></div>
+<div><h3>A gdyby kopiować mądrych?</h3><small>średnio rocznie z dywidendami, do 23 XII 2026; kreska to S&amp;P 500 w tym samym czasie</small><div id="k-l"></div><p>Fundusze, które kopiują za Ciebie, w większości przegrały ze zwykłym indeksem. NANC wygrał o 1 punkt procentowy rocznie, ale przez niecałe 4 lata, więc to może być przypadek.</p></div></div></section>
+
+<section id="kalendarz"><h2>Najbliższe raporty, czas polski</h2><p>Większość spółek raportuje cztery razy w roku: w styczniu–lutym, kwietniu–maju, lipcu–sierpniu i październiku–listopadzie. Banki otwierają sezon, bigtechy przychodzą dwa tygodnie później. Pogrubione są bigtechy i banki.</p><div class="kal" id="kal"></div><p><small>Daty to szacunki Yahoo z 23 XII 2026, spółki potwierdzają je zwykle 2–3 tygodnie wcześniej. Godzina to zwyczajowa pora publikacji.</small></p></section>
+
+<section id="metoda"><h2>Jak to policzyłem i czego nie wiem</h2>
+<details open><summary>Dwa ślepe testy</summary><p>Regułę wybrałem na raportach do listopada 2024 i zapisałem w pliku, zanim policzyłem resztę. Pierwszy test, XII 2024 – III 2026: 217 raportów, −0,04% przed kosztami i −0,29% po. Dla porównania na starych latach było +1,04% i +0,79%.</p><p>Drugi test, sezon X–XII 2026 na świecach 5-minutowych: 39 raportów, +0,14% po kosztach, na plusie 41% transakcji. Statystycznie to zero.</p></details>
+<details><summary>Co może się nie zgadzać</summary><p>217 raportów to niedużo. Prawdziwy wynik reguły przed kosztami leży gdzieś między −1,0% a +0,9% na raport, więc małej przewagi nie wykluczam. Wykluczam pewniaka.</p><p>W latach 2019–2024 kontynuacja ruchu po 10 minutach była silniejsza, niż tłumaczy przypadek. Mogła zniknąć albo wyglądać lepiej, bo wybrałem najlepszy z wielu wariantów. W grupie „tech” utrzymała się w pierwszym teście, ale w drugim było tam tylko 10 raportów, więc to najwyżej kandydat do obserwacji na sucho.</p><p>Lista to spółki znane dzisiaj, wybrane przed liczeniem. Tych, które upadły albo zniknęły, na niej nie ma.</p></details>
+<details><summary>Dane</summary><p>Świece 1-minutowe od 4:00 do 20:00 czasu nowojorskiego: <a href="https://huggingface.co/datasets/mito0o852/OHLCV-1m">zbiór z Hugging Face</a>, amatorski, ale wolumen Apple zgadza się z Yahoo co do 2%. Godziny raportów: dokumenty 8-K z SEC co do sekundy, a minuta publikacji ze skoku kursu i obrotu. Prognozy zysku i kursy dzienne: Yahoo. Przychody, zysk i koszty: SEC XBRL.</p><p>Wejście liczy się po cenie z minuty, w której naprawdę przeszło co najmniej 100 tys. $. Przy 5 i 20 sesjach odejmuję ruch S&amp;P 500. Zwroty są logarytmiczne, a zwykłe dają na nowych danych wynik wyższy o 0,06 punktu procentowego. Podatku i przewalutowania nie liczyłem.</p></details>
+<p><strong>To nie jest porada inwestycyjna.</strong> Test mówi, że tej drogi nie warto próbować za prawdziwe pieniądze.</p></section>
+<script src="dane.js"></script>
+<script>
+{
+const D=window.DANE,E=D.EV,L=D.L,K=D.K,OS=D.OS,N=E.s.length,CUT="2024-12-01",$=i=>document.getElementById(i);
+const f=(x,d=1,z=true)=>x==null||isNaN(x)?"–":(x<0&&+x.toFixed(d)!==0?"−":z&&+x.toFixed(d)>0?"+":"")+Math.abs(x).toLocaleString("pl-PL",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=(x,d=1,z=true)=>f(x,d,z)+(x==null||isNaN(x)?"":"%"),MI="I II III IV V VI VII VIII IX X XI XII".split(" "),data=s=>+s.slice(8,10)+" "+MI[+s.slice(5,7)-1]+" "+s.slice(0,4);
+const NG={bigtech:"Bigtechy",tech:"Technologia",banki:"Banki i finanse",konsument:"Handel i konsument",zdrowie:"Zdrowie",przemysl:"Przemysł, energia, telekomy",mniejsze:"Mniejsze i nerwowe"},T=D.SP.map(s=>s.t);
+const ns="http://www.w3.org/2000/svg",el=(t,a,x)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const zl=x=>f(Math.round(x),0)+" zł";
+
+/* transakcja: ten sam rachunek co analiza.py */
+const pol=k=>k<=5?.003:k>=15?.0015:.003-(k-5)*.00015,SES=.00042;
+function trans(i,c){const w=c.w,B=1e-4;let str,wej,koszt,h=0,ruch;
+ if(c.k==="o"){if(w==="60"||w==="o1"||E.o1[i]==null||!E.o[i])return;ruch=E.o[i];wej=E.o1[i];koszt=2*SES;if(w!=="c1")h=(w==="c5"?E.s5:E.s20)[i]-E.so1[i]}
+ else{const j=+c.k,k=K[j],cz=E.cz[i][j];ruch=E.p[i][j];if(E.e[i][j]==null||cz==null||cz>30||ruch==null)return;wej=E.e[i][j];
+  if(w==="60"&&(k>=60||E.cx[i]==null||E.cx[i]<=k+cz))return;koszt=pol(k+1)+(w==="60"?pol(61):SES);if(w==="c5"||w==="c20")h=(w==="c5"?E.s5:E.s20)[i]-E.h[i][j]}
+ if(Math.abs(ruch)<c.p)return;
+ str=c.kier==="eps"?E.zn[i]:Math.sign(ruch)*(c.kier==="anty"?-1:1);if(!str)return;
+ const wy={60:E.x,o1:E.o1,c1:E.c1,c5:E.c5,c20:E.c20}[w][i];if(wy==null||isNaN(h))return;
+ const b=str*(wy-wej-h)*B;return{i,b,n:b-koszt*c.c,d:E.d[i]}}
+const licz=c=>{const o=[];for(let i=0;i<N;i++){if(c.g!=="*"&&c.g!==D.SP[E.s[i]].g&&c.g!==T[E.s[i]])continue;const t=trans(i,c);if(t)o.push(t)}return o};
+function stat(tr,q="n"){const n=tr.length;if(!n)return{n};const m=tr.reduce((a,t)=>a+t[q],0)/n,g={};tr.forEach(t=>{const d=t.d.slice(0,10);g[d]=(g[d]||0)+t[q]-m});const se=Math.sqrt(Object.values(g).reduce((a,x)=>a+x*x,0))/n;return{n,m:m*100,t:m/se,plus:tr.filter(t=>t[q]>0).length/n*100}}
+window.TEST={licz,stat};
+
+/* wykresy */
+const kroki=(a,b,n)=>{const r=(b-a)/n||1,p=10**Math.floor(Math.log10(r)),s=[1,2,2.5,5,10].find(k=>k*p>=r)*p,o=[];for(let v=Math.ceil(a/s)*s;v<=b+1e-9;v+=s)o.push(Math.abs(v)<1e-9?0:v);return o};
+function dymek(svg,na){const tip=svg.parentNode.querySelector(".tip");svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),o=na(e.clientX-r.left,e.clientY-r.top);if(!o){tip.style.opacity=0;return}tip.textContent=o.t;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(r.width-w,o.x-w/2))+"px";tip.style.top=svg.offsetTop+Math.max(0,o.y-46)+"px"};svg.onpointerleave=()=>tip.style.opacity=0}
+const obs=(id,rys)=>{const s=$(id);let w=0;new ResizeObserver(()=>{if(s.clientWidth!==w){w=s.clientWidth;rys()}}).observe(s);return rys};
+function kapital(id,tr){const s=$(id),W=s.clientWidth;if(!W)return;const H=W<520?250:340,l=62,r=12,t=24,b=28;s.replaceChildren();s.setAttribute("height",H);if(!tr.length){s.append(el("text",{x:l,y:H/2,class:"m"},"Brak transakcji przy tych ustawieniach"));return}
+ let c=0;const pt=[{x:+new Date(2019,0,1),y:0}];tr.forEach(q=>{c+=q.n*1000;pt.push({x:+new Date(q.d.slice(0,10)+"T12:00"),y:c,q,k:q.d>=CUT})});
+ const x0=+new Date(2019,0,1),x1=+new Date(2026,3,15),ys=pt.map(p=>p.y),a=Math.min(0,...ys),z=Math.max(0,...ys)||1,m=(z-a)*.06,X=v=>l+(v-x0)/(x1-x0)*(W-l-r),Y=v=>t+(z+m-v)/(z-a+2*m)*(H-t-b);
+ kroki(a,z,4).forEach(v=>{s.append(el("line",{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:v?"var(--lin)":"var(--mut)"}),el("text",{x:l-8,y:Y(v)+5,"text-anchor":"end"},f(v,0,false)+" zł"))});
+ for(let y=2019;y<=2026;y+=W<520?2:1)s.append(el("text",{x:X(+new Date(y,0,1)),y:H-6,"text-anchor":y===2026?"middle":"start"},y));
+ const cx=X(+new Date(CUT));s.append(el("rect",{x:cx,y:t,width:W-r-cx,height:H-t-b,fill:"var(--hot)",opacity:.09}),el("text",{x:cx-8,y:16,class:"m","text-anchor":"end"},"lata, na których szukałem"),el("text",{x:W-r,y:16,class:"m","text-anchor":"end"},W<520?"nowe":"nowe raporty"));
+ const st=pt.filter(p=>!p.k),no=[st[st.length-1],...pt.filter(p=>p.k)],sc=A=>A.map((p,i)=>(i?"L":"M")+X(p.x).toFixed(1)+" "+Y(p.y).toFixed(1)).join("");
+ s.append(el("path",{d:sc(st),fill:"none",stroke:"var(--ink)","stroke-width":2,"stroke-linejoin":"round"}),el("path",{d:sc(no),fill:"none",stroke:"var(--hot)","stroke-width":2.5,"stroke-linejoin":"round"}));
+ const kr=el("circle",{r:5,fill:"var(--ink)",stroke:"var(--bg)","stroke-width":2,opacity:0});s.append(kr);
+ dymek(s,mx=>{let n=pt[1],d=1e9;pt.forEach(p=>{const q=Math.abs(X(p.x)-mx);if(p.q&&q<d){d=q;n=p}});if(!n)return;kr.setAttribute("cx",X(n.x));kr.setAttribute("cy",Y(n.y));kr.setAttribute("opacity",1);return{x:X(n.x),y:Y(n.y),t:`${T[E.s[n.q.i]]}, ${data(n.q.d)}: ${pc(n.q.n*100)}, razem ${zl(n.y)}`}})}
+
+const START={kier:"ruch",k:"3",w:"c1",p:300,g:"*",c:1},hero=licz(START);obs("s-hero",()=>kapital("s-hero",hero));
+
+/* gra i przeglądarka */
+let tryb="gra",cur=0,odkryte=false,hist=[0,0,0];const pula=[];for(let i=0;i<N;i++)if(Math.abs(E.p[i][3])>=200&&E.e[i][3]!=null&&E.cz[i][3]<=5&&E.c1[i]!=null)pula.push(i);
+function kurs(){const s=$("s-gra"),W=s.clientWidth;if(!W)return;const caly=tryb==="prz"||odkryte,H=W<520?330:420,l=52,r=14,t=22,hv=64,b=26,dol=H-b-hv-14;s.replaceChildren();s.setAttribute("height",H);
+ const tor=E.tor[cur],pk=OS.map((o,i)=>({x:o+1,y:tor[i]/100,v:E.wol[cur][i]})).filter(p=>p.y!=null&&(caly||p.x<=10)),kon=caly?[["otwarcie",E.o[cur]],["zamknięcie",E.c1[cur]]].filter(q=>q[1]!=null).map(q=>[q[0],q[1]/100]):[];
+ const ys=[0,...pk.map(p=>p.y),...kon.map(q=>q[1])],a=Math.min(...ys),z=Math.max(...ys),m=Math.max(.3,(z-a)*.08),xk=caly?W-r-(W<520?96:170):W-r,X=v=>l+(v+30)/(caly?150:40)*(xk-l),Y=v=>t+(z+m-v)/(z-a+2*m)*(dol-t);
+ kroki(a,z,5).forEach(v=>s.append(el("line",{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:v?"var(--lin)":"var(--mut)"}),el("text",{x:l-8,y:Y(v)+5,"text-anchor":"end"},f(v,Math.abs(v%1)>.01?1:0)+"%")));
+ const vm=Math.max(...pk.map(p=>p.v||0),1);pk.forEach(p=>p.v&&s.append(el("rect",{x:X(p.x)-Math.max(1,(X(1)-X(0))*.35),width:Math.max(2,(X(1)-X(0))*.7),y:H-b-p.v/vm*(hv-18),height:p.v/vm*(hv-18),fill:"var(--blu)"})));
+ s.append(el("text",{x:l+4,y:H-b-hv+4},`obrót na minutę, najwyżej ${vm>=1e6?f(vm/1e6,1,false)+" mld":vm>=1e3?f(vm/1e3,vm>=1e4?0:1,false)+" mln":f(vm,0,false)+" tys."} $`));
+ (caly?(W<520?[-30,0,60]:[-30,0,30,60,90,120]):[-30,-15,0,10]).forEach(v=>s.append(el("text",{x:X(v),y:H-6,"text-anchor":v===-30?"start":v===10?"end":"middle"},v?f(v,0,false)+" min":"raport")));
+ s.append(el("line",{x1:X(0),x2:X(0),y1:t-6,y2:H-b,stroke:"var(--hot)","stroke-width":1.5}),el("path",{d:pk.map((p,i)=>(i?"L":"M")+X(p.x).toFixed(1)+" "+Y(p.y).toFixed(1)).join(""),fill:"none",stroke:"var(--ink)","stroke-width":2,"stroke-linejoin":"round"}));
+ let px=X(pk[pk.length-1].x),py=Y(pk[pk.length-1].y);if(!caly)s.append(el("circle",{cx:px,cy:py,r:5,fill:"var(--hot)",stroke:"var(--bg)","stroke-width":2}));
+ kon.forEach((q,i)=>{const x=xk+(W-r-xk)*(i?.8:.36),y=Y(q[1]);s.append(el("line",{x1:px,y1:py,x2:x,y2:y,stroke:"var(--mut)"}),el("circle",{cx:x,cy:y,r:5,fill:i?"var(--hot)":"var(--ink)",stroke:"var(--bg)","stroke-width":2}),el("text",{x,y:y<t+30?y+24:y-12,"text-anchor":"middle",class:"m"},pc(q[1])),el("text",{x,y:H-6,"text-anchor":"middle"},W<520?q[0].slice(0,4)+".":q[0]));px=x;py=y});
+ const kr=el("line",{y1:t,y2:H-b,stroke:"var(--mut)",opacity:0});s.append(kr);dymek(s,mx=>{if(mx>xk+8)return;let n=pk[0];pk.forEach(p=>{if(Math.abs(X(p.x)-mx)<Math.abs(X(n.x)-mx))n=p});kr.setAttribute("x1",X(n.x));kr.setAttribute("x2",X(n.x));kr.setAttribute("opacity",1);return{x:X(n.x),y:Y(n.y),t:`${n.x<=0?n.x+" min przed":n.x+" min po"}: ${pc(n.y,2)}${n.v!=null?`, obrót ${f(n.v/1e3,1,false)} mln $`:""}`}})}
+const epsT=i=>E.eps[i]==null||E.pr[i]==null?"":E.zn[i]>0?"zysk powyżej prognozy":E.zn[i]<0?"zysk poniżej prognozy":"zysk równo z prognozą",pora=i=>E.f[i]?"po sesji":"przed sesją";
+function opis(){const i=cur,s=D.SP[E.s[i]];$("g-tyt").replaceChildren(tryb==="prz"||odkryte?`${s.n}, ${data(E.d[i])}, ${E.d[i].slice(11)} w Nowym Jorku`:`Tajemnicza spółka: ${NG[s.g].toLowerCase()}`,Object.assign(document.createElement("small"),{textContent:`raport ${pora(i)}, ${epsT(i)}${tryb==="prz"||odkryte?` (${f(E.eps[i],2,false)} $ wobec ${f(E.pr[i],2,false)} $ na akcję)`:""}`}))}
+function pokaz(){opis();kurs();$("prz").hidden=tryb!=="prz";$("g-btn").hidden=tryb==="prz";$("t-gra").className=tryb==="gra"?"on":"";$("t-prz").className=tryb==="prz"?"on":"";$("b-gora").disabled=$("b-dol").disabled=odkryte;
+ if(tryb==="prz"){const i=cur;$("g-txt").textContent=`Po minucie ${pc(E.p[i][0]/100)}, po 10 minutach ${pc(E.p[i][3]/100)}, po godzinie ${pc(E.p[i][6]/100)}, na zamknięciu sesji ${pc(E.c1[i]/100)}.`}else if(!odkryte)$("g-txt").textContent="";
+ $("wynik").textContent=tryb==="gra"&&hist[1]?`Twoje trafienia: ${hist[0]} z ${hist[1]} (${f(hist[0]/hist[1]*100,0,false)}%). Jazda za ruchem: ${hist[2]} z ${hist[1]}.`:""}
+const losuj=()=>{cur=pula[Math.floor(Math.random()*pula.length)];odkryte=false;pokaz()};
+function typ(z){if(odkryte)return;const r=(E.c1[cur]-E.e[cur][3])/100,ok=Math.sign(r)===z;odkryte=true;hist[1]++;if(ok)hist[0]++;if(Math.sign(r)===Math.sign(E.p[cur][3]))hist[2]++;pokaz();$("g-txt").textContent=`${ok?"Trafione.":"Pudło."} To ${D.SP[E.s[cur]].n}, ${data(E.d[cur])}. Od 11. minuty do zamknięcia kurs zrobił ${pc(r)}.`}
+$("b-gora").onclick=()=>typ(1);$("b-dol").onclick=()=>typ(-1);$("b-dalej").onclick=losuj;
+const opt=(v,t)=>Object.assign(document.createElement("option"),{value:v,textContent:t}),raporty=t=>{const o=[];for(let i=N-1;i>=0;i--)if(T[E.s[i]]===t)o.push(i);return o};
+D.SP.slice().sort((a,b)=>a.n.localeCompare(b.n,"pl")).forEach(s=>$("g-sp").append(opt(s.t,`${s.n} (${s.t})`)));
+const spis=t=>{$("g-sp").value=t;$("g-ra").replaceChildren(...raporty(t).map(i=>opt(i,`${data(E.d[i])}, reakcja ${pc(E.c1[i]/100)}`)))};
+$("g-sp").onchange=e=>{spis(e.target.value);cur=+$("g-ra").value;pokaz()};$("g-ra").onchange=e=>{cur=+e.target.value;pokaz()};
+const HIT=[["META","2022-02-02","Meta traci jedną czwartą"],["META","2022-10-26","Meta: najpierw w górę, potem krach"],["LYFT","2024-02-13","Lyft: literówka w raporcie"],["NVDA","2023-05-24","Nvidia: start boomu AI"],["SNAP","2024-02-06","Snap: w górę tuż przed krachem"]].map(h=>[E.d.findIndex((d,i)=>d.startsWith(h[1])&&T[E.s[i]]===h[0]),h]).filter(h=>h[0]>=0);
+HIT.forEach(([i,h])=>{const b=document.createElement("button");b.textContent=h[2];b.onclick=()=>{spis(h[0]);$("g-ra").value=i;cur=i;pokaz()};$("hity").append(b)});
+$("t-gra").onclick=()=>{tryb="gra";losuj()};$("t-prz").onclick=()=>{tryb="prz";const i=HIT.length?HIT[0][0]:N-1;spis(T[E.s[i]]);$("g-ra").value=i;cur=i;pokaz()};
+cur=pula[Math.floor(Math.random()*pula.length)];obs("s-gra",kurs);pokaz();
+
+/* symulator */
+const xg=$("x-g");xg.append(opt("*","wszystkie 93"));Object.keys(D.GR).forEach(g=>xg.append(opt(g,NG[g])));D.SP.forEach(s=>xg.append(opt(s.t,s.n)));
+let sym=hero;const proby=new Set();
+function symuluj(){const c={kier:$("x-kier").value,k:$("x-k").value,w:$("x-w").value,p:+$("x-p").value,g:xg.value,c:+$("x-c").value};
+ const zle=(c.k==="6"&&c.w==="60")||(c.k==="o"&&(c.w==="60"||c.w==="o1"));proby.add(JSON.stringify(c));sym=licz(c);const a=stat(sym.filter(t=>t.d<CUT)),b=stat(sym.filter(t=>t.d>=CUT));
+ const kol=(n,s,t)=>`<div><small>${n}</small><span class="big">${s.n?pc(s.m,2):"–"}</span>średnio na transakcję<br><small>${s.n} transakcji, ${s.n?pc(s.plus,0,false)+" na plusie, razem "+zl(s.m*s.n*10):"brak danych"}${s.n>20?`, t = ${f(s.t,1)}`:""}</small></div>`;
+ $("x-res").innerHTML=kol("2019 – XI 2024, tu łatwo coś znaleźć",a)+kol("XII 2024 – III 2026, nowe raporty",b);kapital("s-sym",sym);
+ const n=proby.size;let t;if(zle)t="To wyjście wypada przed wejściem. Wybierz późniejsze.";else if(!b.n||b.n<20)t="Za mało nowych raportów, żeby cokolwiek powiedzieć.";else if(a.t>2&&b.t>2)t=c.c?"Działa w obu okresach. Zanim uwierzysz: ile wariantów poszło do kosza po drodze?":"Działa, ale bez kosztów. Włącz realne koszty.";else if(a.t>2)t="Klasyczna pułapka: ładna przeszłość, na nowych danych nic pewnego.";else if(b.t>2)t="Działa tylko na nowych danych, więc wcześniej nic na nią nie wskazywało.";else if(a.m<0&&b.m<0)t="Traci w obu okresach.";else t="Wynik nie różni się od przypadku.";
+ $("x-txt").textContent=`${t} Sprawdzone warianty: ${n}. Przy 40 wariantach jeden wyjdzie „istotny” z czystego przypadku.`}
+["x-kier","x-k","x-w","x-p","x-g","x-c"].forEach(i=>$(i).onchange=symuluj);obs("s-sym",()=>kapital("s-sym",sym));symuluj();
+
+/* słupki i tabele */
+const slup=(n,w,v,h)=>`<div class="bar"><span>${n}</span><span class="tor"><i class="${h?"h":""}" style="left:0;width:${w}%"></i></span><b>${v}</b></div>`;
+const min=k=>k===1?"1 minucie":k===60?"godzinie":k+" minutach";
+$("m-l").innerHTML=L.szybkosc.po.map(r=>slup("po "+min(r.k),r.udzial,pc(r.udzial,0,false))).join("");
+$("m-t").tBodies[0].innerHTML=[0,1,2,3,4,5].map(j=>{const tr=licz({...START,k:""+j,w:"60",p:0}),b=stat(tr,"b"),n=stat(tr);return`<tr><td>${min(K[j]).replace("minucie","minucie")}</td><td>${pc(b.m,2)}</td><td>${pc(n.m-b.m,2)}</td><td class="neg"><strong>${pc(n.m,2)}</strong></td></tr>`}).join("");
+const QN=["największe rozczarowanie","słabo","po środku","dobrze","największa niespodzianka"];
+$("w-q").innerHTML=L.eps.kwintyle.map((q,i)=>{const s=100/7;return`<div class="bar"><span>${QN[i]}</span><span class="tor"><i class="${q.c1<0?"h":""}" style="left:${(q.c1<0?4+q.c1:4)*s}%;width:${Math.abs(q.c1)*s}%;border-radius:4px"></i><u style="left:calc(${4*s}% - 1px);width:2px"></u></span><b>${pc(q.c1)}</b></div>`}).join("");
+$("w-f").innerHTML=Object.entries(L.fundamenty).sort((a,b)=>b[1].wyjasnia-a[1].wyjasnia).map(([n,v])=>slup(n,Math.max(v.wyjasnia,.4),pc(v.wyjasnia,1,false))).join("");
+const KO={GURU:"GURU, portfele znanych funduszy",GVIP:"GVIP, ulubione akcje hedge fundów","BRK-B":"Berkshire Hathaway",NANC:"NANC, Demokraci z Kongresu",GOP:"GOP, Republikanie z Kongresu"};
+$("k-l").innerHTML=Object.entries(L.kopiuj).map(([t,v])=>`<div class="bar"><span>${KO[t]}<br><small>od ${v.od.slice(0,4)}</small></span><span class="tor"><i style="left:0;width:${v.rocznie*5}%"></i><u style="left:${v.spy*5}%" title="S&P 500: ${pc(v.spy,1,false)}"></u></span><b>${pc(v.rocznie,1,false)}</b></div>`).join("");
+
+const TOP=L.poza_proba.top;function topy(){const s=$("s-top"),W=s.clientWidth;if(!W)return;const rh=32,t=26,l=W<520?88:130,r=20,H=t+TOP.length*rh+26,v=TOP.flatMap(q=>[q.n1,q.n2]),a=Math.min(...v,0)-.6,z=Math.max(...v)+.6,X=x=>l+(x-a)/(z-a)*(W-l-r);s.replaceChildren();s.setAttribute("height",H);
+ kroki(a,z,W<520?4:6).forEach(x=>s.append(el("line",{x1:X(x),x2:X(x),y1:t-4,y2:H-24,stroke:x?"var(--lin)":"var(--mut)"}),el("text",{x:X(x),y:H-6,"text-anchor":"middle"},f(x,0)+"%")));
+ s.append(el("circle",{cx:l+6,cy:10,r:5,fill:"var(--ink)"}),el("text",{x:l+16,y:15},"do VIII 2022"),el("circle",{cx:l+126,cy:10,r:5,fill:"var(--hot)"}),el("text",{x:l+136,y:15},"później"));
+ TOP.forEach((q,i)=>{const y=t+i*rh+rh/2;s.append(el("text",{x:l-12,y:y+5,"text-anchor":"end",class:"m"},W<520?q.t:D.SP[T.indexOf(q.t)].n),el("line",{x1:X(q.n1),x2:X(q.n2),y1:y,y2:y,stroke:"var(--mut)","stroke-width":2}),el("circle",{cx:X(q.n1),cy:y,r:6,fill:"var(--ink)"}),el("circle",{cx:X(q.n2),cy:y,r:6,fill:"var(--hot)"}))});
+ dymek(s,(mx,my)=>{const i=Math.floor((my-t)/rh),q=TOP[i];return q&&{x:(X(q.n1)+X(q.n2))/2,y:t+i*rh+rh/2,t:`${q.t}: ${pc(q.n1)} do VIII 2022, potem ${pc(q.n2)}`}})}
+obs("s-top",topy);
+
+const gz=m=>`${Math.floor((m+360)/60)%24}:${String(m%60).padStart(2,"0")}`,KOL=[["Spółka",r=>r.n,r=>r.n],["Godzina",r=>r.ny,r=>gz(r.ny)],["Typowy ruch",r=>r.ruch,r=>pc(r.ruch,1,false)],["W 1. minucie",r=>r.r1,r=>pc(r.r1,1,false)],["Rosła po raporcie",r=>r.gora,r=>pc(r.gora,0,false)],["Pobiła prognozę",r=>r.pob,r=>pc(r.pob,0,false)],["Za ruchem do VIII 2022",r=>r.n1,r=>pc(r.n1)],["Za ruchem później",r=>r.n2,r=>pc(r.n2)],["Następny raport",r=>r.nast||"9",r=>r.nast?data(r.nast):"brak daty"]];
+let sort=2,kier=-1;$("c-g").append(opt("*","wszystkie"),...Object.keys(D.GR).map(g=>opt(g,NG[g])));
+function spolki(){const g=$("c-g").value,w=D.SP.filter(r=>g==="*"||r.g===g).sort((a,b)=>{const x=KOL[sort][1](a),y=KOL[sort][1](b);return(x>y?1:x<y?-1:0)*kier});
+ $("c-t").tHead.rows[0].innerHTML=KOL.map((k,i)=>`<th aria-sort="${i===sort?(kier>0?"ascending":"descending"):"none"}"><button data-i="${i}">${k[0]}${i===sort?(kier>0?" ↑":" ↓"):""}</button></th>`).join("");
+ $("c-t").tBodies[0].innerHTML=w.map(r=>`<tr>${KOL.map((k,i)=>`<td data-l="${k[0]}"${(i===6||i===7)&&k[1](r)<0?' class="neg"':""}>${k[2](r)}</td>`).join("")}</tr>`).join("")}
+$("c-t").tHead.onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;kier=i===sort?-kier:i&&i!==1&&i!==8?-1:1;sort=i;spolki()};$("c-g").value="bigtech";$("c-g").onchange=spolki;spolki();
+
+const I=D.INTC;function intel(){const s=$("s-intc"),W=s.clientWidth;if(!W)return;const H=320,l=44,r=12,t=16,hv=70,b=24,dol=H-b-hv-20,n=I.m.length,a=61,z=63.7,X=i=>l+(i+.5)/n*(W-l-r),Y=v=>t+(z-v)/(z-a)*(dol-t),vm=Math.max(...I.v);s.replaceChildren();s.setAttribute("height",H);
+ [61,62,63].forEach(v=>s.append(el("line",{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:"var(--lin)"}),el("text",{x:l-8,y:Y(v)+5,"text-anchor":"end"},v+" $")));
+ I.v.forEach((v,i)=>s.append(el("rect",{x:X(i)-(W-l-r)/n*.36,width:(W-l-r)/n*.72,y:H-b-v/vm*hv,height:v/vm*hv,fill:i===16||i===17||i===18||i===19?"var(--hot)":"var(--blu)"})));
+ s.append(el("path",{d:I.c.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join(""),fill:"none",stroke:"var(--ink)","stroke-width":2}));
+ [0,15,30].forEach(i=>s.append(el("text",{x:X(i),y:H-5,"text-anchor":"middle"},`${Math.floor(I.m[i]/60)}:${String(I.m[i]%60).padStart(2,"0")}`)));s.append(el("text",{x:X(16)-10,y:Y(63.1),class:"m","text-anchor":"end"},"15:46, przeciek"));
+ dymek(s,mx=>{const i=Math.max(0,Math.min(n-1,Math.floor((mx-l)/(W-l-r)*n)));return{x:X(i),y:Y(I.c[i]),t:`${Math.floor(I.m[i]/60)}:${String(I.m[i]%60).padStart(2,"0")}, ${f(I.c[i],2,false)} $, obrót ${f(I.v[i],0,false)} mln $`}})}
+obs("s-intc",intel);
+
+const DT="niedziela poniedziałek wtorek środa czwartek piątek sobota".split(" "),dn={};D.KAL.filter(k=>k.d<"2027-03-14").forEach(k=>(dn[k.d]??=[]).push(k));
+$("kal").innerHTML=Object.entries(dn).map(([d,k])=>`<div><b>${data(d)}, ${DT[new Date(d+"T12:00").getDay()]}</b>${k.map(x=>{const s=D.SP[T.indexOf(x.t)];return`<span class="${s.g==="bigtech"||s.g==="banki"?"w":""}">${s.n} ${gz(x.ny)}</span>`}).join("")}</div>`).join("");
+}
+</script></body></html>
