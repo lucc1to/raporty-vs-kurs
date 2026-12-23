@@ -1,0 +1,15 @@
+[project]
+name = "raporty-vs-kurs"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1",
+    "lxml>=6.2.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pyarrow>=27.0.0",
+    "requests>=2.34.2",
+    "scipy>=1.18.1",
+    "yfinance>=1.9.0",
+]
